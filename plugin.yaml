@@ -1,0 +1,7 @@
+name: hermes-stat-plugin
+version: 0.1.0
+manifest_version: 2
+description: Local config statistics helper
+kind: standalone
+provides_hooks:
+  - pre_llm_call
